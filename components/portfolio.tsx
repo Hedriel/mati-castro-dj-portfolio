@@ -10,21 +10,25 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
-const portfolioImages = [
-  {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-04-16%20at%2014.22.40%284%29-VFF8WLGAk4MTnvdCjk64oZRbEswfna.jpeg",
-    alt: "Evento Paradise con público",
-    category: "Club",
-  },
-  {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-04-16%20at%2014.22.39%284%29-wrQ0FWGrRVslXHqz91f3e8tYH6oZhV.jpeg",
-    alt: "Evento con luces neón rojas",
-    category: "Festival",
-  },
+type PortfolioImage = {
+  src: string;
+  alt: string;
+  category: string;
+  /** object-position de la miniatura, para fotos verticales */
+  position?: string;
+};
+
+const portfolioImages: PortfolioImage[] = [
   {
     src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-04-16%20at%2014.22.38-lgLZ23UQQlbFT7geGFadmrdcPn2iqI.jpeg",
     alt: "DJ al atardecer",
     category: "Festival",
+  },
+  {
+    src: "/dsc02167.webp",
+    alt: "Mati Castro con guante azul detrás de su consola",
+    category: "Sesión",
+    position: "50% 25%",
   },
   {
     src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-04-16%20at%2014.22.39%282%29-HxQsGskYw0TbVpruhERoNarb5ltR4y.jpeg",
@@ -42,6 +46,12 @@ const portfolioImages = [
     category: "Club",
   },
   {
+    src: "/dsc01958.webp",
+    alt: "Mati Castro con luz azul de fondo",
+    category: "Sesión",
+    position: "50% 25%",
+  },
+  {
     src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-04-16%20at%2014.22.39%281%29-1eCerg0HApkC3E7vxh93VirNYTWCrY.jpeg",
     alt: "DJ con campera blanca y pantallas LED",
     category: "Festival",
@@ -57,13 +67,14 @@ const portfolioImages = [
     category: "Club",
   },
   {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-04-16%20at%2014.22.40%282%29-lfmYwYZRydLtTMjfGWFrNYKsvgCjLm.jpeg",
-    alt: "Pose con luces Paradise",
-    category: "Club",
+    src: "/dsc02191.webp",
+    alt: "Mati Castro con la consola bajo el brazo",
+    category: "Sesión",
+    position: "50% 25%",
   },
   {
-    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-04-16%20at%2014.22.39-WaevDaSFfgSPiTQrKrcUDtpY2VvSUe.jpeg",
-    alt: "Ambiente Zona de Perreo",
+    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-04-16%20at%2014.22.40%282%29-lfmYwYZRydLtTMjfGWFrNYKsvgCjLm.jpeg",
+    alt: "Pose con luces Paradise",
     category: "Club",
   },
   {
@@ -79,7 +90,7 @@ function PortfolioItem({
   index,
   onClick,
 }: {
-  image: (typeof portfolioImages)[0];
+  image: PortfolioImage;
   index: number;
   onClick: () => void;
 }) {
@@ -96,7 +107,7 @@ function PortfolioItem({
     <motion.div
       ref={ref}
       style={{ scale, opacity }}
-      className="group relative aspect-[4/3] rounded-xl cursor-pointer transition-shadow duration-300 md:hover:shadow-[0_0_40px_rgba(36,228,30,0.2)]"
+      className="group relative aspect-[4/3] rounded-xl cursor-pointer transition-shadow duration-300 md:hover:shadow-[0_0_40px_rgba(255,23,51,0.2)]"
       onClick={onClick}
     >
       <div className="relative w-full h-full overflow-hidden rounded-xl transition-transform duration-300 group-hover:scale-[1.02]">
@@ -105,22 +116,23 @@ function PortfolioItem({
           alt={image.alt}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-110"
+          style={{ objectPosition: image.position }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300" />
 
         {/* Hover overlay */}
-        <div className="absolute inset-0 border-2 border-[#24e41e]/50 md:border-[#24e41e]/0 md:group-hover:border-[#24e41e]/50 rounded-xl transition-all duration-300" />
+        <div className="absolute inset-0 border-2 border-[#ff1733]/50 md:border-[#ff1733]/0 md:group-hover:border-[#ff1733]/50 rounded-xl transition-all duration-300" />
 
         {/* Category badge */}
         <div className="absolute top-4 left-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
-          <span className="px-3 py-1 bg-[#24e41e] text-black text-xs font-bold rounded-full inline-block shadow-[0_0_8px_rgba(36,228,30,0.9),0_0_20px_rgba(36,228,30,0.6),0_0_40px_rgba(36,228,30,0.3)]">
+          <span className="px-3 py-1 bg-[#ff1733] text-black text-xs font-bold rounded-full inline-block shadow-[0_0_8px_rgba(255,23,51,0.9),0_0_20px_rgba(255,23,51,0.6),0_0_40px_rgba(255,23,51,0.3)]">
             {image.category}
           </span>
         </div>
 
         {/* View indicator - hidden on mobile */}
         <div className="absolute bottom-4 right-4 hidden md:block md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
-          <div className="w-10 h-10 bg-[#24e41e] rounded-full flex items-center justify-center">
+          <div className="w-10 h-10 bg-[#ff1733] rounded-full flex items-center justify-center">
             <span className="text-black text-xl">+</span>
           </div>
         </div>
@@ -148,7 +160,7 @@ export function Portfolio() {
   return (
     <section id="portfolio" className="py-24 relative overflow-hidden">
       {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#24e41e]/5 rounded-full blur-3xl" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#ff1733]/5 rounded-full blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
@@ -160,7 +172,7 @@ export function Portfolio() {
           viewport={{ once: true }}
         >
           <motion.span
-            className="text-[#24e41e] font-bold text-sm tracking-widest uppercase"
+            className="text-[#ff1733] font-bold text-sm tracking-widest uppercase"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
@@ -176,7 +188,7 @@ export function Portfolio() {
             viewport={{ once: true }}
           >
             Momentos{" "}
-            <span className="text-[#24e41e] neon-text-subtle">
+            <span className="text-[#ff1733] neon-text-subtle">
               inolvidables
             </span>
           </motion.h2>
@@ -217,7 +229,7 @@ export function Portfolio() {
           >
             {/* Close button */}
             <button
-              className="absolute top-4 right-4 w-12 h-12 bg-white/10 hover:bg-[#24e41e] rounded-full flex items-center justify-center transition-colors z-10"
+              className="absolute top-4 right-4 w-12 h-12 bg-white/10 hover:bg-[#ff1733] rounded-full flex items-center justify-center transition-colors z-10"
               onClick={() => setSelectedImage(null)}
             >
               <X className="w-6 h-6 text-white" />
@@ -225,7 +237,7 @@ export function Portfolio() {
 
             {/* Navigation buttons */}
             <button
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-[#24e41e] rounded-full flex items-center justify-center transition-colors z-10"
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-[#ff1733] rounded-full flex items-center justify-center transition-colors z-10"
               onClick={(e) => {
                 e.stopPropagation();
                 navigateImage("prev");
@@ -234,7 +246,7 @@ export function Portfolio() {
               <ChevronLeft className="w-6 h-6 text-white" />
             </button>
             <button
-              className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-[#24e41e] rounded-full flex items-center justify-center transition-colors z-10"
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/10 hover:bg-[#ff1733] rounded-full flex items-center justify-center transition-colors z-10"
               onClick={(e) => {
                 e.stopPropagation();
                 navigateImage("next");

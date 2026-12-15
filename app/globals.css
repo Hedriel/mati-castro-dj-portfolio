@@ -10,19 +10,19 @@
   --card-foreground: #ffffff;
   --popover: #0a0a0a;
   --popover-foreground: #ffffff;
-  --primary: #24e41e;
+  --primary: #ff1733;
   --primary-foreground: #000000;
   --secondary: #1a1a1a;
   --secondary-foreground: #ffffff;
   --muted: #1a1a1a;
   --muted-foreground: #a1a1a1;
-  --accent: #24e41e;
+  --accent: #ff1733;
   --accent-foreground: #000000;
   --destructive: #ff4444;
   --destructive-foreground: #ffffff;
   --border: #2a2a2a;
   --input: #1a1a1a;
-  --ring: #24e41e;
+  --ring: #ff1733;
   --radius: 0.625rem;
 }
 
@@ -66,37 +66,37 @@
 /* Custom neon glow utilities */
 .neon-text {
   text-shadow:
-    0 0 5px rgba(36, 228, 30, 0.7),
-    0 0 10px rgba(36, 228, 30, 0.6),
-    0 0 20px rgba(36, 228, 30, 0.5),
-    0 0 40px rgba(36, 228, 30, 0.4);
+    0 0 5px rgba(255, 23, 51, 0.7),
+    0 0 10px rgba(255, 23, 51, 0.6),
+    0 0 20px rgba(255, 23, 51, 0.5),
+    0 0 40px rgba(255, 23, 51, 0.4);
 }
 
 .neon-text-subtle {
   text-shadow:
-    0 0 5px rgba(36, 228, 30, 0.7),
-    0 0 10px rgba(36, 228, 30, 0.5);
+    0 0 5px rgba(255, 23, 51, 0.7),
+    0 0 10px rgba(255, 23, 51, 0.5);
 }
 
 .neon-box {
   box-shadow: 
-    0 0 5px #24e41e,
-    0 0 10px #24e41e,
-    0 0 20px #24e41e,
-    0 0 40px #24e41e;
+    0 0 5px #ff1733,
+    0 0 10px #ff1733,
+    0 0 20px #ff1733,
+    0 0 40px #ff1733;
 }
 
 .neon-box-subtle {
   box-shadow: 
-    0 0 5px #24e41e,
-    0 0 10px #24e41e;
+    0 0 5px #ff1733,
+    0 0 10px #ff1733;
 }
 
 .neon-border {
   box-shadow: 
-    0 0 5px #24e41e,
-    0 0 10px #24e41e,
-    inset 0 0 5px rgba(36, 228, 30, 0.1);
+    0 0 5px #ff1733,
+    0 0 10px #ff1733,
+    inset 0 0 5px rgba(255, 23, 51, 0.1);
 }
 
 /* Smooth scrolling */
@@ -114,12 +114,12 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #24e41e;
+  background: #ff1733;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #50e94b;
+  background: #ff455c;
 }
 
 /* Genre marquee animation */
